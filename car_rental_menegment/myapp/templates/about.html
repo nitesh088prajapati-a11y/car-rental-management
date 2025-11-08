@@ -1,0 +1,107 @@
+{% extends "navbar.html" %}
+{% load static %}
+
+{% block title %}{{ variant.car.brand }} {{ variant.car.name }} - {{ variant.model_name }}{% endblock %}
+
+{% block content %}
+    <title>about  Page</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        
+    
+
+        /* Content Section */
+        .content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 50px;
+            background-color: #f2f2f2;
+        }
+
+        .content .left-img {
+            width: 45%;
+        }
+
+        .content .left-img img {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 5px 5px 10px gray;
+        }
+
+        .content .right-text {
+            width: 50%;
+            color: #333;
+        }
+
+        .content .right-text h1 {
+            color: SlateBlue;
+            text-shadow: 2px 2px 4px lightgray;
+        }
+
+        .content .right-text p {
+            font-size: 18px;
+            line-height: 1.6;
+        }
+
+        /* Footer */
+        footer {
+            background-color: SlateBlue;
+            color: white;
+            text-align: center;
+            padding: 15px 0;
+            position: relative;
+            bottom: 0;
+            width: 100%;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+
+<body>
+   
+
+    <div class="content">
+        <div class="left-img">
+            <img src="{% static 'pos.png' %}" alt="Car Image">
+        </div>
+
+        <div class="right-text">
+            <h1>Welcome to Car31</h1>
+            <p>
+                Discover our wide range of cars with the latest models, top-notch performance,
+                and unbeatable designs. Whether you're looking for speed, comfort, or innovation —
+                Car31 brings you the best driving experience.
+                
+GoWithCar.com is a startup of self-drive car rental services and currently providing the self drive car rental services in Indore, India and coming soon in other metro cities in India.
+
+Go With Car.com is a new player in the self-drive car market. GoWithCar.com started by Shoba Yaduvanshi in Feb, 2023 when we felt that self-drive cars are limited with higher price and there is a strong need to provide solution for this situation.
+
+If you need a self-drive car, you don’t need to look anywhere else for your need of self-drive cars at an affordable price in Indore, India.
+
+Go With Car.com gives you an option of using our amazing self-drive car rental service with your privacy and freedom, so that you can start enjoying your road journey as you wish without waiting to reach your destination.
+
+Go With Car.com is a small step towards making you enjoy your journey to the fullest, by concentrating on counting memories. You can get your self-drive car within 5 minutes due to minimal paperwork.
+
+Enjoy your journey with #GoWithCar.com!
+
+Our Values
+
+Integrity
+Respect for the Individual
+Teamwork
+Growth and Profitability
+Community Responsibility
+            </p>
+        </div>
+    </div>
+
+{% endblock %}    

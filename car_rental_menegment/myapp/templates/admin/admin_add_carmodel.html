@@ -1,0 +1,76 @@
+{% extends "navbar.html" %}
+{% block content %}
+<div class="container py-4">
+    <h2 class="mb-4">➕ Add New Car Model</h2>
+
+    <form method="POST" enctype="multipart/form-data" class="border p-4 rounded shadow-sm bg-light">
+        {% csrf_token %}
+
+        <div class="row mb-3">
+            <div class="col-md-6">
+                <label class="form-label">Select Car</label>
+                <select name="car" class="form-select" required>
+                    <option value="">-- Choose Car --</option>
+                    {% for car in cars %}
+                        <option value="{{ car.id }}">{{ car.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Model Name</label>
+                <input type="text" name="model_name" class="form-control" required>
+            </div>
+        </div>
+
+        <div class="row mb-3">
+            <div class="col-md-6">
+                <label class="form-label">Fuel Type</label>
+                <input type="text" name="fuel_type" class="form-control" placeholder="e.g. Petrol, Diesel" required>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Transmission</label>
+                <input type="text" name="transmission" class="form-control" placeholder="Manual / Automatic" required>
+            </div>
+        </div>
+
+        <div class="row mb-3">
+            <div class="col-md-4">
+                <label class="form-label">Color</label>
+                <input type="text" name="color" class="form-control" required>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Car Number</label>
+                <input type="text" name="car_num" class="form-control" placeholder="e.g. MP04-AB-1234" required>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Seats</label>
+                <input type="number" name="sit" class="form-control" required>
+            </div>
+        </div>
+
+        <div class="row mb-3">
+            <div class="col-md-6">
+                <label class="form-label">Rent per Hour (₹)</label>
+                <input type="number" name="rent_per_hour" class="form-control" step="0.01" required>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Rent per Km (₹)</label>
+                <input type="number" name="rent_per_km" class="form-control" step="0.01" required>
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Car Image</label>
+            <input type="file" name="image" class="form-control">
+        </div>
+
+        <div class="text-end">
+            <button type="submit" class="btn btn-success px-4">Save</button>
+            <a href="{% url 'admin_cars' %}" class="btn btn-secondary px-4">Cancel</a>
+
+
+           
+        </div>
+    </form>
+</div>
+{% endblock %}

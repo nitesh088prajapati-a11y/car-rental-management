@@ -1,0 +1,115 @@
+{% extends "navbar.html" %}
+{% load static %}
+
+{% block title %}Book Car{% endblock %}
+
+{% block content %}
+<style>
+    body {
+        background: linear-gradient(to right, #d7f0f7, #fefefe);
+        font-family: 'Poppins', sans-serif;
+        margin: 0;
+        padding: 0;
+    }
+    .booking-container {
+        max-width: 600px;
+        margin: 50px auto;
+        background: #fff;
+        border-radius: 20px;
+        box-shadow: 0 5px 25px rgba(0,0,0,0.1);
+        padding: 30px;
+    }
+    h2 {
+        text-align: center;
+        color: #0078d7;
+        margin-bottom: 25px;
+    }
+    label {
+        font-weight: 600;
+        margin-top: 10px;
+        display: block;
+    }
+    input, select {
+        width: 100%;
+        padding: 10px;
+        margin-top: 6px;
+        border: 1px solid #ccc;
+        border-radius: 10px;
+    }
+    button {
+        width: 100%;
+        background-color: #0078d7;
+        color: white;
+        border: none;
+        padding: 12px;
+        border-radius: 10px;
+        font-size: 16px;
+        margin-top: 20px;
+        cursor: pointer;
+    }
+    button:hover {
+        background-color: #005fa3;
+    }
+</style>
+
+<div class="booking-container">
+    <h2>🚗 Book {{ car.car_name }}</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+        <label for="name">Full Name</label>
+        <input type="text" name="name" required>
+
+        <label for="phone">Phone Number</label>
+        <input type="text" name="phone" required>
+
+        <label for="rent_type">Select Rent Type</label>
+        <select name="rent_type" id="rent_type" required onchange="toggleRentType()">
+            <option value="">-- Select Option --</option>
+            <option value="hour">By Hour</option>
+            <option value="km">By Kilometer</option>
+        </select>
+
+        <div id="hourly-section" style="display:none;">
+            <label>Start Date & Time</label>
+            <input type="datetime-local" name="start_date" id="start_date">
+            <label>End Date & Time</label>
+            <input type="datetime-local" name="end_date" id="end_date">
+            <p style="font-size:14px;color:gray;">
+                💡 Rent per hour: ₹{{ car.rent_per_hour }}
+            </p>
+        </div>
+
+        <div id="km-section" style="display:none;">
+            <label>Start Date & Time</label>
+            <input type="datetime-local" name="start_date">
+            <label>Total Distance (in KM)</label>
+            <input type="number" name="distance" min="1" step="0.1">
+            <p style="font-size:14px;color:gray;">
+                💡 Rent per KM: ₹{{ car.rent_per_km }}
+            </p>
+        </div>
+
+        <button type="submit">Confirm Booking</button>
+    </form>
+</div>
+
+<script>
+function toggleRentType() {
+    const rentType = document.getElementById('rent_type').value;
+    const hourlySection = document.getElementById('hourly-section');
+    const kmSection = document.getElementById('km-section');
+
+    if (rentType === 'hour') {
+        hourlySection.style.display = 'block';
+        kmSection.style.display = 'none';
+    } else if (rentType === 'km') {
+        hourlySection.style.display = 'none';
+        kmSection.style.display = 'block';
+    } else {
+        hourlySection.style.display = 'none';
+        kmSection.style.display = 'none';
+    }
+}
+</script>
+{% endblock %}

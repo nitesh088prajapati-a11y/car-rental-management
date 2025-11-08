@@ -1,0 +1,124 @@
+{% extends "navbar.html" %}
+{% load static %}
+{% block title %}Booking Successful{% endblock %}
+
+{% block content %}
+<style>
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(to right, #e0f7fa, #e8f5e9);
+        margin: 0;
+        padding: 30px 10px;
+    }
+
+    .success-container {
+        max-width: 750px;
+        margin: 80px auto;
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 0 15px rgba(0,0,0,0.1);
+        padding: 30px;
+        text-align: center;
+    }
+
+    .car-image {
+        width: 100%;
+        max-height: 300px;
+        object-fit: cover;
+        border-radius: 15px;
+        margin-bottom: 20px;
+    }
+
+    .btn {
+        display: inline-block;
+        margin-top: 15px;
+        padding: 10px 25px;
+        border-radius: 10px;
+        text-decoration: none;
+        font-weight: bold;
+        transition: 0.3s;
+    }
+
+    .btn-primary {
+        background-color: #007bff;
+        color: white;
+    }
+
+    .btn-primary:hover {
+        background-color: #0056b3;
+    }
+
+    .btn-success {
+        background-color: #28a745;
+        color: white;
+    }
+
+    .btn-success:hover {
+        background-color: #1e7e34;
+    }
+
+    .details {
+        text-align: left;
+        margin-top: 25px;
+        line-height: 1.8;
+    }
+
+    h3 {
+        margin-top: 25px;
+        color: #007bff;
+    }
+</style>
+
+<div class="success-container">
+    <h2>✅ Booking Confirmed!</h2>
+    <p>Thank you, <b>{{ booking.name }}</b>! Your booking has been successfully confirmed.</p>
+
+    {% if booking.car.image %}
+        <img src="{{ booking.car.image.url }}" alt="{{ booking.car.name }}" class="car-image">
+    {% endif %}
+
+    <div class="details">
+        <h3>👤 User Details:</h3>
+        <p><b>Full Name:</b> {{ booking.name }}</p>
+        <p><b>Email:</b> {{ booking.user.email }}</p>
+        <p><b>Phone:</b> {{ booking.phone }}</p>
+
+        <h3>🚗 Car Details:</h3>
+        <p><b>Car Name:</b> {{ booking.car.name }}</p>
+        <p><b>Brand:</b> {{ booking.car.brand }}</p>
+        <p><b>Car Number:</b> 
+            {% if booking.car.models.first.car_num %}
+                {{ booking.car.models.first.car_num }}
+            {% else %}
+                N/A
+            {% endif %}
+        </p>
+
+        {% if booking.rent_type == "hour" %}
+            <p><b>Selected Rent Type:</b> Per Hour</p>
+            <p><b>Rent per Hour:</b> ₹{{ booking.car.rent_per_hour }}</p>
+        {% elif booking.rent_type == "km" %}
+            <p><b>Selected Rent Type:</b> Per Kilometer</p>
+            <p><b>Rent per Kilometer:</b> ₹{{ booking.car.rent_per_km }}</p>
+        {% endif %}
+
+        <h3>📅 Booking Details:</h3>
+        <p><b>Start Date & Time:</b> {{ booking.start_date|date:"d M Y, h:i A" }}</p>
+
+        {% if booking.rent_type == "hour" %}
+            <p><b>End Date & Time:</b> {{ booking.end_date|default:"N/A" }}</p>
+            <p><b>Total Time:</b> {{ booking.total_time|default:"N/A" }} hours</p>
+        {% elif booking.rent_type == "km" %}
+            <p><b>Total Distance:</b> {{ booking.distance|default:"N/A" }} km</p>
+        {% endif %}
+
+        <h3>💰 Payment Summary:</h3>
+        <p><b>Total Amount:</b> ₹{{ booking.total_amount }}</p>
+        <p><b>Payment Status:</b> {{ booking.payment_status }}</p>
+    </div>
+
+    <a href="{% url 'payment' booking.id %}" class="btn btn-success">💳 Pay Now</a>
+    <a href="/" class="btn btn-primary">🏠 Go Home</a>
+</div>
+
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "navbar.html" %}
+{% block title %}Edit Car{% endblock %}
+{% block content %}
+<div class="container" style="max-width:600px; margin:50px auto;">
+    <h2>Edit Car - {{ car.name }}</h2>
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        <label>Car Name:</label><br>
+        <input type="text" name="name" value="{{ car.name }}" required><br>
+        <label>Brand:</label><br>
+        <input type="text" name="brand" value="{{ car.brand }}" required><br>
+        <label>Rent Per Hour:</label><br>
+        <input type="number" name="rent_per_hour" value="{{ car.rent_per_hour }}" required><br>
+        <label>Rent Per KM:</label><br>
+        <input type="number" name="rent_per_km" value="{{ car.rent_per_km }}" required><br>
+        <label>Car Image:</label><br>
+        <input type="file" name="image"><br><br>
+        <button type="submit" class="btn btn-primary">Update Car</button>
+    </form>
+</div>
+{% endblock %}

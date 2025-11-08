@@ -1,0 +1,35 @@
+{% extends "navbar.html" %}
+{% block content %}
+<div class="container" style="padding:30px;">
+    <h2>🧾 All Bookings</h2>
+
+    <form method="GET" style="margin-bottom:20px;">
+        <input type="text" name="q" placeholder="Search by user..." value="{{ query }}" style="padding:8px; width:200px;">
+        <select name="status" style="padding:8px;">
+            <option value="All" {% if filter_status == "All" %}selected{% endif %}>All</option>
+            <option value="Pending" {% if filter_status == "Pending" %}selected{% endif %}>Pending</option>
+            <option value="Paid" {% if filter_status == "Paid" %}selected{% endif %}>Paid</option>
+        </select>
+        <button type="submit" class="btn btn-primary">Filter</button>
+    </form>
+
+    <table border="1" cellspacing="0" cellpadding="10" style="width:100%;">
+        <tr>
+            <th>ID</th><th>User</th><th>Car</th><th>Rent Type</th><th>Amount</th><th>Status</th><th>Date</th>
+        </tr>
+        {% for b in bookings %}
+        <tr>
+            <td>{{ b.id }}</td>
+            <td>{{ b.user.username }}</td>
+            <td>{{ b.car.name }}</td>
+            <td>{{ b.get_rent_type_display }}</td>
+            <td>₹{{ b.total_amount }}</td>
+            <td>{{ b.payment_status }}</td>
+            <td>{{ b.created_at|date:"d M Y, h:i A" }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="7">No bookings found.</td></tr>
+        {% endfor %}
+    </table>
+</div>
+{% endblock %}

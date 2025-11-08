@@ -1,0 +1,54 @@
+{% extends "navbar.html" %}
+{% block content %}
+<div class="container" style="padding:30px;">
+    <h2>🚘 {{ car.name }} — Models</h2>
+
+    <a href="{% url 'add_car_model' %}" class="btn btn-success" style="float:right;">+ Add Model</a>
+    <a href="{% url 'admin_cars' %}" class="btn btn-secondary">⬅ Back</a>
+
+    <table border="1" cellspacing="0" cellpadding="10" style="width:100%; margin-top:20px;">
+        <tr>
+            <th>ID</th>
+            <th>Image</th>
+            <th>Model Name</th>
+            <th>Fuel Type</th>
+            <th>Transmission</th>
+            <th>Color</th>
+            <th>Car Number</th>
+            <th>Sit</th>
+            <th>Rent/Hour</th>
+            <th>Rent/KM</th>
+            <th>Actions</th>
+        </tr>
+
+        {% for model in car_models %}
+        <tr>
+            <td>{{ model.id }}</td>
+            <td>
+                {% if model.image %}
+                    <img src="{{ model.image.url }}" width="100">
+                {% else %}
+                    No Image
+                {% endif %}
+            </td>
+            <td>{{ model.model_name }}</td>
+            <td>{{ model.fuel_type }}</td>
+            <td>{{ model.transmission }}</td>
+            <td>{{ model.color }}</td>
+            <td>{{ model.car_num }}</td>
+            <td>{{ model.sit }}</td>
+            <td>₹{{ model.rent_per_hour }}</td>
+            <td>₹{{ model.rent_per_km }}</td>
+            <td>
+                <a href="{% url 'edit_car_model' model.id %}">✏️ Edit</a> |
+                <a href="{% url 'delete_car_model' model.id %}" onclick="return confirm('Delete this model?')">🗑️ Delete</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="11" style="text-align:center;">No models found for this car 🚫</td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+{% endblock %}

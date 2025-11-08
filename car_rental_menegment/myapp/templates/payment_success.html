@@ -1,0 +1,35 @@
+{% extends "navbar.html" %}
+{% block title %}Payment Success{% endblock %}
+
+{% block content %}
+<style>
+    .success-container {
+        max-width: 600px;
+        margin: 100px auto;
+        background: #e8f5e9;
+        padding: 30px;
+        border-radius: 20px;
+        text-align: center;
+        box-shadow: 0 0 15px rgba(0,0,0,0.1);
+    }
+    h2 {
+        color: #28a745;
+    }
+    a {
+        background: #007bff;
+        color: white;
+        padding: 10px 20px;
+        border-radius: 10px;
+        text-decoration: none;
+        font-weight: bold;
+    }
+</style>
+
+<div class="success-container">
+    <h2>✅ Payment Successful!</h2>
+    <p>Thank you <b>{{ booking.name }}</b> for your payment.</p>
+    <p><b>Car:</b> {{ booking.car.name }}</p>
+    <p><b>Total Paid:</b> ₹{{ booking.total_amount }}</p>
+    <a href="/">🏠 Back to Home</a>
+</div>
+{% endblock %}

@@ -1,0 +1,127 @@
+{% extends "navbar.html" %}
+{% load static %}
+{% block title %}Order Details{% endblock %}
+
+{% block content %}
+<style>
+    body {
+        background: linear-gradient(to right, #f3e5f5, #e8eaf6);
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .detail-container {
+        max-width: 800px;
+        margin: 50px auto;
+        background: white;
+        border-radius: 15px;
+        padding: 25px;
+        box-shadow: 0 3px 15px rgba(0,0,0,0.1);
+    }
+
+    .car-img {
+        width: 100%;
+        border-radius: 10px;
+        margin-bottom: 20px;
+        height: 300px;
+        object-fit: cover;
+    }
+
+    h2 {
+        text-align: center;
+        color: #4a148c;
+        margin-bottom: 15px;
+    }
+
+    .detail-info p {
+        margin: 8px 0;
+        font-size: 1rem;
+        color: #444;
+    }
+
+    .status-box {
+        margin-top: 15px;
+        padding: 12px;
+        border-radius: 6px;
+        font-weight: bold;
+        text-align: center;
+        font-size: 1rem;
+    }
+
+    .status-pending {
+        background-color: #fff3cd;
+        color: #856404;
+        border: 1px solid #ffeeba;
+    }
+
+    .status-success {
+        background-color: #d4edda;
+        color: #155724;
+        border: 1px solid #c3e6cb;
+    }
+
+    .btn-back {
+        display: block;
+        text-align: center;
+        margin-top: 25px;
+        padding: 10px;
+        background-color: #007bff;
+        color: white;
+        border-radius: 6px;
+        text-decoration: none;
+        transition: 0.3s;
+    }
+
+    .btn-back:hover {
+        background-color: #0056b3;
+    }
+
+    .btn-pay {
+        display: block;
+        width: 100%;
+        text-align: center;
+        margin-top: 15px;
+        padding: 12px;
+        background-color: #4caf50;
+        color: white;
+        border-radius: 6px;
+        text-decoration: none;
+        font-weight: bold;
+        transition: 0.3s;
+    }
+
+    .btn-pay:hover {
+        background-color: #388e3c;
+    }
+</style>
+
+<div class="detail-container">
+    {% if booking.car.image %}
+        <img src="{{ booking.car.image.url }}" class="car-img" alt="{{ booking.car.name }}">
+    {% endif %}
+
+    <h2>{{ booking.car.name }}</h2>
+
+    <div class="detail-info">
+        <p><strong>Rent Type:</strong> {{ booking.rent_type }}</p>
+        <p><strong>Total Amount:</strong> ₹{{ booking.total_amount }}</p>
+        <p><strong>Start Date:</strong> {{ booking.start_date|date:"d M Y, H:i" }}</p>
+        <p><strong>End Date:</strong> {{ booking.end_date|date:"d M Y, H:i" }}</p>
+        <p><strong>Distance:</strong> {{ booking.distance }} km</p>
+        <hr>
+        <p><strong>Booked By:</strong> {{ booking.name }}</p>
+        <p><strong>Phone:</strong> {{ booking.phone }}</p>
+        <p><strong>Booking ID:</strong> {{ booking.id }}</p>
+        <p><strong>Booking Date:</strong> {{ booking.created_at|date:"d M Y, H:i" }}</p>
+
+        <!-- ✅ Payment Status -->
+        {% if booking.payment_status == "Successful" %}
+            <div class="status-box status-success">✅ Payment Successful</div>
+        {% else %}
+            <div class="status-box status-pending">⏳ Payment Pending</div>
+            <a href="{% url 'payment' booking.id %}" class="btn-pay">💳 Pay Now</a>
+        {% endif %}
+    </div>
+
+    <a href="{% url 'order_list' %}" class="btn-back">← Back to My Orders</a>
+</div>
+{% endblock %}

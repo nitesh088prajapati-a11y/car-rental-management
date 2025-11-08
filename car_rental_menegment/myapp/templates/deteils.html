@@ -1,0 +1,75 @@
+{% extends "navbar.html" %}
+{% load static %}
+
+{% block title %}{{ variant.car.brand }} {{ variant.car.name }} - {{ variant.model_name }}{% endblock %}
+
+{% block content %}
+<style>
+  .details-container {
+    background: #fff;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    width: 500px;
+    text-align: center;
+    margin: 40px auto;
+  }
+
+  .details-container img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 20px;
+  }
+
+  .details-container h1 {
+    font-size: 24px;
+    margin-bottom: 15px;
+  }
+
+  .details-container p {
+    font-size: 16px;
+    margin: 5px 0;
+  }
+
+  .btn {
+    display: inline-block;
+    background-color: #007bff;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    text-decoration: none;
+    font-weight: bold;
+    margin-top: 15px;
+  }
+
+  .btn:hover {
+    background-color: #0056b3;
+  }
+</style>
+
+<div class="details-container">
+  {% if variant.image %}
+    <img src="{{ variant.image.url }}" alt="{{ variant.model_name }}">
+  {% else %}
+    <img src="https://via.placeholder.com/500x250?text=No+Image" alt="No Image">
+  {% endif %}
+
+  <h1>{{ variant.car.brand }} {{ variant.car.name }} - {{ variant.model_name }}</h1>
+
+  <p><strong>Fuel:</strong> {{ variant.fuel_type }}</p>
+  <p><strong>Transmission:</strong> {{ variant.transmission }}</p>
+  <p><strong>Color:</strong> {{ variant.color }}</p>
+  <p><strong>Seats:</strong> {{ variant.sit }}</p>
+  <p><strong>Rent Price Per_Hour:</strong> ₹{{ variant.car.rent_per_hour  }}/h</p>
+  <p><strong>Rent Price Per_Km:</strong> ₹{{ variant.car.rent_per_km  }}/h</p>
+
+  <p><strong>Car Number:</strong> {{ variant.car_num }}</p>
+
+  <a href="{% url 'book' variant.car.id %}" class="btn">Book</a>
+</div>
+
+{% endblock %}
